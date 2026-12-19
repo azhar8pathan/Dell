@@ -2,10 +2,10 @@ pipeline {
     // Run on any available agent/node
     agent any
 // Define global environment variables and credentials
-    environment {
-        APP_NAME = 'my-app'
+   // environment {
+        //APP_NAME = 'my-app'
         // Pulls secret credentials configured in Jenkins
-        DEPLOY_TOKEN = credentials('GitJenUsrPwd')
+        //DEPLOY_TOKEN = credentials('GitJenUsrPwd')
     }
 stages {
         stage('Build') {
