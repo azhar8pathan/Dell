@@ -1,5 +1,10 @@
 pipeline {
     agent any
+    environment {
+        APP_NAME = 'my-web-app'
+        // Pulls secret text/credentials configured in Jenkins
+        API_KEY  = credentials('Borivali_new')
+    }
 stages {
         stage('Build') {
             steps {
