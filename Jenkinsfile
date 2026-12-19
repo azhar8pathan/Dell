@@ -1,15 +1,13 @@
 pipeline {
     // Run on any available agent/node
     agent any
-
-    // Define global environment variables and credentials
+// Define global environment variables and credentials
     environment {
         APP_NAME = 'my-app'
         // Pulls secret credentials configured in Jenkins
         DEPLOY_TOKEN = credentials('GitJenUsrPwd')
     }
-
-    stages {
+stages {
         stage('Build') {
             steps {
                 echo "Building ${env.APP_NAME} (Build #${env.BUILD_NUMBER})..."
@@ -18,8 +16,7 @@ pipeline {
                 sh 'npm run build'
             }
         }
-
-        stage('Test') {
+stage('Test') {
             steps {
                 echo 'Running unit tests...'
                 sh 'npm test'
@@ -31,8 +28,7 @@ pipeline {
                 }
             }
         }
-
-        stage('Deploy') {
+stage('Deploy') {
             // Only run this stage if the build is on the 'main' branch
             when {
                 branch 'main'
@@ -43,8 +39,7 @@ pipeline {
             }
         }
     }
-
-    // Actions to run after all stages complete
+// Actions to run after all stages complete
     post {
         success {
             echo 'Pipeline succeeded!'
