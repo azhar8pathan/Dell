@@ -1,12 +1,5 @@
 pipeline {
-    // Run on any available agent/node
     agent any
-// Define global environment variables and credentials
-   // environment //{
-        //APP_NAME = 'my-app'
-        // Pulls secret credentials configured in Jenkins
-        //DEPLOY_TOKEN = credentials('GitJenUsrPwd')
-  //  }
 stages {
         stage('Build') {
             steps {
@@ -16,19 +9,12 @@ stages {
                 sh 'npm run build'
             }
         }
-}
 stage('Test') {
             steps {
                 echo 'Running unit tests...'
                 sh 'npm test'
             }
-            post {
-                always {
-                    // Archives JUnit test reports so Jenkins can display test trends
-                    junit allowEmptyResults: true, testResults: 'reports/**/*.xml'
-                }
             }
-        }
 stage('Deploy') {
             // Only run this stage if the build is on the 'main' branch
             when {
@@ -39,18 +25,18 @@ stage('Deploy') {
                 sh './deploy.sh'
             }
         }
+}
     // Actions to run after all stages complete
-    post {
+        post {
+        always {
+            echo 'Cleaning up workspace...'
+            cleanWs()
+        }
         success {
             echo 'Pipeline succeeded!'
         }
         failure {
-            echo 'Pipeline failed. Check the console logs.'
-        }
-        always {
-            // Clean up workspace files to save disk space
-            cleanWs()
+            echo 'Pipeline failed!'
         }
     }
 }
-
