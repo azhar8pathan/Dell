@@ -3,7 +3,7 @@ pipeline {
     environment {
         APP_NAME = 'my-web-app'
         // Pulls secret text/credentials configured in Jenkins
-        API_KEY  = credentials('Borivali_new')
+        API_KEY  = credentials('IntegrateAzhar')
     }
 stages {
         stage('Build') {
